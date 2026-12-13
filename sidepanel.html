@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YT Studio AutoFiller Pro</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M12 9.5 23 16l-11 6.5z"/></svg>
+    <h1>AutoFiller Pro</h1>
+    <div id="tabStatus" class="status off">Verificando aba…</div>
+  </header>
+
+  <section class="preview" aria-label="Prévia do vídeo">
+    <div id="stage" class="stage">
+      <button type="button" class="pick-thumb drop" aria-label="Escolher thumbnail">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.500 4.500M5 19h14"/></svg>
+        <strong>Escolher thumbnail</strong>
+        <small>ou arraste a imagem para cá</small>
+      </button>
+      <img id="stageImg" alt="Thumbnail escolhida" hidden>
+      <button type="button" id="stageRemove" class="remove" aria-label="Remover thumbnail" hidden>✕</button>
+      <span id="stageBadge" class="when"></span>
+    </div>
+    <h2 id="pvTitle"></h2>
+    <p id="pvDesc"></p>
+    <ul id="readiness" aria-label="O que será preenchido"></ul>
+    <input type="file" id="thumbInput" accept="image/png,image/jpeg,image/webp" hidden>
+  </section>
+
+  <section class="card">
+    <label for="json" class="title">JSON de configuração</label>
+    <div class="row tools">
+      <button type="button" id="btnExample" class="small">Colar Modelo Exemplo</button>
+      <button type="button" id="btnFormat" class="small">Formatar JSON</button>
+      <button type="button" id="btnClear" class="small">Limpar</button>
+    </div>
+    <textarea id="json" rows="9" spellcheck="false" placeholder='{ "titulo": "Meu vídeo" }'></textarea>
+    <div id="jsonMsg" class="msg" role="status"></div>
+
+  </section>
+
+  <section class="card">
+    <button type="button" id="accToggle" class="acc" aria-expanded="false" aria-controls="accBody">
+      <span id="accArrow">▶</span> Campos de configuração
+    </button>
+    <div id="accBody" hidden>
+      <label for="titulo">Título <b class="req">*</b> <small id="cTitulo">0/100</small></label>
+      <input type="text" id="titulo" maxlength="100" required>
+
+      <label for="descricao">Descrição <small id="cDescricao">0/5000</small></label>
+      <textarea id="descricao" rows="6" maxlength="5000"></textarea>
+
+      <label>Thumbnail</label>
+      <button type="button" class="btn pick-thumb">Escolher thumbnail</button>
+      <div class="thumb-preview" hidden></div>
+
+      <label for="tags">Tags (separadas por vírgula) <small id="cTags">0/500</small></label>
+      <input type="text" id="tags" placeholder="dica, tutorial, tecnologia">
+      <div id="tagChips"></div>
+
+      <fieldset>
+        <legend>Monetização</legend>
+        <div class="seg three">
+          <label class="seg-item"><input type="radio" name="monet" value="ativado"><span>Ativado</span></label>
+          <label class="seg-item"><input type="radio" name="monet" value="desativado"><span>Desativado</span></label>
+          <label class="seg-item"><input type="radio" name="monet" value="" checked><span>Deixar em branco</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Adequação para publicidade <span id="adBadge" class="badge">Será pulado</span></legend>
+        <label class="switch"><input type="checkbox" id="adequacao"><i></i><span>Ativar "Nenhuma das opções" e clicar em "Enviar classificação"</span></label>
+        <p class="note">Etapa exibida após Monetização apenas quando Monetização = Ativado. Caso contrário, será pulada automaticamente.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Visibilidade</legend>
+        <div class="seg vis">
+          <label class="seg-item"><input type="radio" name="vis" value="publico"><span>Público</span></label>
+          <label class="seg-item"><input type="radio" name="vis" value="nao_listado"><span>Não listado</span></label>
+          <label class="seg-item"><input type="radio" name="vis" value="privado"><span>Privado</span></label>
+          <label class="seg-item"><input type="radio" name="vis" value="programado"><span>Programado</span></label>
+          <label class="seg-item"><input type="radio" name="vis" value="" checked><span>Não alterar</span></label>
+        </div>
+        <div id="schedule" class="row" hidden>
+          <label>Data <input type="date" id="data"></label>
+          <div class="time">
+            <span class="lbl">Hora (24h)</span>
+            <div class="clock">
+              <select id="horaH" aria-label="Hora, de 00 a 23"><option value="">--</option></select>
+              <b>:</b>
+              <select id="horaM" aria-label="Minutos"><option value="">--</option></select>
+            </div>
+            <input type="hidden" id="hora">
+          </div>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="run">
+    <ul id="log" aria-live="polite"></ul>
+    <div class="dock">
+      <button type="button" id="btnRun" class="primary"><i id="bar"></i><span id="runLabel">Preencher YouTube Studio</span></button>
+      <button type="button" id="btnCancel" hidden>Cancelar</button>
+    </div>
+  </section>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
