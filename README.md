@@ -1,9 +1,14 @@
+<p align="center">
+  <img src="docs/icon.png" alt="Ícone do YT Studio AutoFiller Pro" width="360">
+</p>
+
+
 # YT Studio AutoFiller Pro
 
 Extensão para Google Chrome que preenche o envio de vídeos no YouTube Studio a partir de um JSON ou de um formulário no painel lateral.
 
 <p align="center">
-  <img src="docs/painel.png" alt="Painel lateral do AutoFiller Pro com a prévia do vídeo" width="360">
+  <img src="docs/painel.png" alt="Painel lateral do YT Studio AutoFiller Pro" width="360">
 </p>
 
 ## Recursos
